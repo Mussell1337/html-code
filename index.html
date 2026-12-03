@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Быстрый заказ</title>
+</head>
+<body>
+  <h1>Оформление заказа</h1>
+  <form id="order-form">
+    <label for="customer-name">Имя клиента:</label>
+    <input id="customer-name" type="text" placeholder="Введите имя" />
+
+    <label for="qty">Количество (шт):</label>
+    <input id="qty" type="number" value="1" />
+
+    <!-- Баг 1: кнопка отправки сломана (type="button" вместо submit и нет обработчика) -->
+    <button id="submit-btn" type="button">Оформить заказ</button>
+  </form>
+
+  <p id="status-msg" style="color: green; display: none;"></p>
+
+  <script>
+    document.getElementById("submit-btn").addEventListener("click", () => {
+      const name = document.getElementById("customer-name").value;
+      const qty = Number(document.getElementById("qty").value);
+      const msg = document.getElementById("status-msg");
+
+      // Баг 2: нет проверки на пустое имя и отрицательное количество
+      const total = qty * 500;
+      msg.textContent = `Спасибо, ${name}! Итого: ${total} тг.`;
+      msg.style.display = "block";
+    });
+  </script>
+</body>
+</html>
