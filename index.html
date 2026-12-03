@@ -25,7 +25,12 @@
       const qty = Number(document.getElementById("qty").value);
       const msg = document.getElementById("status-msg");
 
-      // Баг 2: нет проверки на пустое имя и отрицательное количество
+      if (!name.trim() || qty <= 0) {
+        msg.style.color = "red";
+        msg.textContent = "Ошибка: введите имя и количество больше 0!";
+        msg.style.display = "block";
+        return; 
+      }
       const total = qty * 500;
       msg.textContent = `Спасибо, ${name}! Итого: ${total} тг.`;
       msg.style.display = "block";
